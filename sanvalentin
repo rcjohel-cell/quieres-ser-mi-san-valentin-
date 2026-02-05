@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>San Valentín 💖</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffb6c1, #ffc3a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 320px;
+            z-index: 2;
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #7b4ae2;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            border: none;
+            padding: 10px 22px;
+            border-radius: 20px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .yes {
+            background: #ff4d6d;
+            color: white;
+        }
+
+        .yes:hover {
+            background: #ff2f55;
+        }
+
+        .no {
+            background: #9aa5b1;
+            color: white;
+            position: relative;
+        }
+
+        /* ---------- PANTALLA FINAL ---------- */
+
+        .final-screen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #ffb6c1, #ffc3a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .final-card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            z-index: 2;
+        }
+
+        .final-card h1 {
+            color: #e91e63;
+            margin-bottom: 15px;
+        }
+
+        .final-card p {
+            color: #6a1b9a;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Corazones flotando */
+        .hearts span {
+            position: absolute;
+            font-size: 28px;
+            animation: float 6s infinite ease-in;
+            opacity: 0.7;
+        }
+
+        .hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .hearts span:nth-child(2) { left: 30%; animation-delay: 1s; }
+        .hearts span:nth-child(3) { left: 50%; animation-delay: 2s; }
+        .hearts span:nth-child(4) { left: 70%; animation-delay: 3s; }
+        .hearts span:nth-child(5) { left: 85%; animation-delay: 4s; }
+        .hearts span:nth-child(6) { left: 95%; animation-delay: 5s; }
+
+        @keyframes float {
+            0% { bottom: -50px; transform: scale(1); }
+            100% { bottom: 110%; transform: scale(1.3); }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <img src="imagen.jpg" alt="imagen romántica">
+
+        <h1>¿Quieres ser mi San Valentín?</h1>
+        <p>Prometo hacerte muy feliz ❤️</p>
+
+        <div class="buttons">
+            <button class="yes" onclick="aceptar(); reproducirMusica()">Sí 🥰</button>
+            <button class="no" onmouseover="moverNo()">No 🥺</button>
+        </div>
+    </div>
+
+    <script>
+        // Música
+        let audio = new Audio("musica.mp3");
+        audio.loop = true;
+        audio.volume = 0.6;
+
+        function reproducirMusica() {
+            audio.play();
+        }
+
+        // Botón No se mueve
+        function moverNo() {
+            const btn = document.querySelector('.no');
+            const x = Math.random() * 200 - 100;
+            const y = Math.random() * 200 - 100;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Pantalla final
+        function aceptar() {
+            document.body.innerHTML = `
+                <div class="final-screen">
+                    <div class="final-card">
+                        <h1>Para mi San Valentín... 💖</h1>
+                        <p>
+                        Gracias por aceptar ser mi san valentín, estoy muy feliz de estar contigo
+                        mi mujer bella de ojos hermosos.<br><br>
+                        No sabes lo feliz que me hace pasar este San Valentín contigo.<br><br>
+                        <strong>Te amo demasiado!</strong> 💕
+                        </p>
+                    </div>
+
+                    <div class="hearts">
+                        <span>❤️</span>
+                        <span>💖</span>
+                        <span>💘</span>
+                        <span>💕</span>
+                        <span>❤️</span>
+                        <span>💖</span>
+                    </div>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
